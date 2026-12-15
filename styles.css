@@ -6,4 +6,6 @@
 .demo-frame img{display:block;width:100%;max-height:650px;object-fit:contain;background:#111}
 .marquee-track{width:max-content;min-width:100%;justify-content:flex-start;animation:marquee-loop 18s linear infinite}.marquee-track span,.marquee-track b{flex:0 0 auto;margin-right:34px}@keyframes marquee-loop{to{transform:translateX(-50%)}}
 .logo-image{width:28px;height:28px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:7px}
+.reveal{opacity:1;transform:none;transition:none}
+.contact-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 30px;margin-top:12px}
 
