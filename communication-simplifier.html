@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=communication-layout-2" />
+  <link rel="stylesheet" href="styles.css?v=communication-tabs-3" />
 </head>
 <body class="feature-page">
   <div class="grain" aria-hidden="true"></div>
@@ -24,20 +24,27 @@
       <h1>Communication<br />Simplifier</h1>
       <p class="feature-lede">Turn a long email or meeting transcript into a short summary with clear actions to review.</p>
     </section>
-    <nav class="communication-jump wrap" aria-label="Communication tools"><a href="#emails">Emails</a><a href="#meetings">Meetings</a></nav>
-    <section class="communication-split wrap" aria-label="Email and meeting support">
-      <article class="communication-panel" id="emails">
-        <p class="eyebrow">Emails</p>
-        <h2>Email Helper</h2>
-        <p class="communication-description">Paste an email to find its key actions and tone.</p>
-        <ul class="feature-list"><li>Bring in an email by pasting or typing.</li><li>Review a clearer summary and extracted actions.</li><li>Use the result as a starting point, then decide what to do.</li></ul>
+    <nav class="communication-jump wrap" role="tablist" aria-label="Choose communication support">
+      <button id="email-tab" type="button" role="tab" aria-selected="true" aria-controls="email-panel" tabindex="0" data-communication-tab="email">Email</button>
+      <button id="meeting-tab" type="button" role="tab" aria-selected="false" aria-controls="meeting-panel" tabindex="-1" data-communication-tab="meeting">Meeting</button>
+    </nav>
+    <section class="communication-content wrap" aria-label="Communication support">
+      <article class="communication-panel" id="email-panel" role="tabpanel" aria-labelledby="email-tab" tabindex="0">
+        <div class="communication-copy">
+          <p class="eyebrow">Email support</p>
+          <h2>Email Helper</h2>
+          <p class="communication-description">Paste an email to find its key actions and tone.</p>
+          <ul class="feature-list"><li>Bring in an email by pasting or typing.</li><li>Review a clearer summary and extracted actions.</li><li>Use the result as a starting point, then decide what to do.</li></ul>
+        </div>
         <figure class="communication-screenshot"><img src="assets/email-helper.jpg" alt="Email Helper with a field for pasting or typing an email" loading="lazy" /><figcaption>Email Helper</figcaption></figure>
       </article>
-      <article class="communication-panel" id="meetings">
-        <p class="eyebrow">Meetings</p>
-        <h2>Meeting Assistant</h2>
-        <p class="communication-description">Record a meeting or paste a transcript, then review the transcript and summary.</p>
-        <ul class="feature-list"><li>Record audio and transcribe it in the app.</li><li>Paste an existing transcript when you have one.</li><li>Review the summary and action points before using them.</li></ul>
+      <article class="communication-panel" id="meeting-panel" role="tabpanel" aria-labelledby="meeting-tab" tabindex="0" hidden>
+        <div class="communication-copy">
+          <p class="eyebrow">Meeting support</p>
+          <h2>Meeting Assistant</h2>
+          <p class="communication-description">Record a meeting or paste a transcript, then review it and its summary.</p>
+          <ul class="feature-list"><li>Record audio and transcribe it in the app.</li><li>Paste an existing transcript when you have one.</li><li>Review the summary and action points before using them.</li></ul>
+        </div>
         <div class="meeting-screens">
           <figure class="communication-screenshot"><img src="assets/meeting-recording.jpg" alt="Meeting Assistant recording audio with a live timer" loading="lazy" /><figcaption>Record a meeting</figcaption></figure>
           <figure class="communication-screenshot"><img src="assets/meeting-transcript.jpg" alt="Meeting Assistant with a transcript ready to analyse" loading="lazy" /><figcaption>Review a transcript</figcaption></figure>
@@ -46,5 +53,35 @@
     </section>
     <section class="feature-cta"><div class="wrap"><p class="eyebrow">Want to see it in context?</p><h2>Explore AnchorCare with your team.</h2><a class="button button-light" href="mailto:anchorecare@gmail.com?subject=AnchorCare%20demo%20request">Request a demo <span>-></span></a><a class="feature-back feature-back-light" href="index.html#system">Back to all features</a></div></section>
   </main>
+  <script>
+    const communicationTabs = [...document.querySelectorAll('[data-communication-tab]')];
+    const communicationPanels = {
+      email: document.getElementById('email-panel'),
+      meeting: document.getElementById('meeting-panel')
+    };
+
+    function selectCommunicationTab(tab) {
+      communicationTabs.forEach((button) => {
+        const isSelected = button.dataset.communicationTab === tab;
+        button.setAttribute('aria-selected', String(isSelected));
+        button.tabIndex = isSelected ? 0 : -1;
+      });
+      Object.entries(communicationPanels).forEach(([name, panel]) => {
+        panel.hidden = name !== tab;
+      });
+    }
+
+    communicationTabs.forEach((button, index) => {
+      button.addEventListener('click', () => selectCommunicationTab(button.dataset.communicationTab));
+      button.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          const nextIndex = (index + (event.key === 'ArrowRight' ? 1 : communicationTabs.length - 1)) % communicationTabs.length;
+          communicationTabs[nextIndex].focus();
+          selectCommunicationTab(communicationTabs[nextIndex].dataset.communicationTab);
+        }
+      });
+    });
+  </script>
 </body>
 </html>
