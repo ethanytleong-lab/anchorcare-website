@@ -3,33 +3,49 @@ const profiles = {
     theme: "adhd",
     icon: "⚡",
     label: "ADHD / Step-by-step guidance",
-    headline: "One clear next step",
-    step: "Break tasks into small actions",
-    detail: "Keep the top priority visible"
+    headline: "One clear step",
+    guidance: "Short bullets / top priority first",
+    pointers: [
+      ["Break tasks into small actions", "Keep one priority visible"],
+      ["Focus on one thing", "Reduce competing reminders"],
+      ["Take the next small step", "Move forward at your pace"]
+    ]
   },
   Autism: {
     theme: "autism",
     icon: "☷",
     label: "Autism / Structured information",
     headline: "Clear, predictable context",
-    step: "See what is happening and why",
-    detail: "Literal language / fewer surprises"
+    guidance: "Clear expectations / familiar routines",
+    pointers: [
+      ["Know what is happening", "Use direct, literal wording"],
+      ["See what comes next", "Keep the order predictable"],
+      ["Prepare for changes", "Explain what may be different"]
+    ]
   },
   Dyslexia: {
     theme: "dyslexia",
     icon: "Aa",
     label: "Dyslexia / Easier reading",
     headline: "Simple words. More space.",
-    step: "Read short, clear lines",
-    detail: "Generous spacing / adjustable type"
+    guidance: "Plain language / comfortable spacing",
+    pointers: [
+      ["Read short, clear lines", "Keep sentences easy to scan"],
+      ["Make key details stand out", "Reduce visual clutter"],
+      ["Use extra reading space", "Adjust text for comfort"]
+    ]
   },
   Dementia: {
     theme: "dementia",
     icon: "♥",
     label: "Dementia / Familiar reassurance",
     headline: "Familiar places and calm cues",
-    step: "Recognise where you are",
-    detail: "Photo + place + comfort note"
+    guidance: "Familiar cues / calm reassurance",
+    pointers: [
+      ["Recognise a familiar place", "Use a saved photo and name"],
+      ["Find a reassuring cue", "Keep a comfort note nearby"],
+      ["Choose a clear next step", "Follow familiar directions"]
+    ]
   }
 };
 
@@ -39,6 +55,7 @@ const profileIcon = document.querySelector("#profile-icon");
 const profileLabel = document.querySelector("#profile-label");
 const profileHeadline = document.querySelector("#profile-headline");
 const profileList = document.querySelector("#profile-list");
+const profileGuidance = document.querySelector("#profile-guidance");
 
 profileTabs.forEach((tab) => {
   tab.addEventListener("click", () => {
@@ -55,14 +72,25 @@ profileTabs.forEach((tab) => {
     if (profileIcon) profileIcon.textContent = profile.icon;
     profileLabel.textContent = profile.label;
     profileHeadline.textContent = profile.headline;
-    profileList.querySelector("span").textContent = "01";
-    profileList.querySelector("p").replaceChildren(
-      document.createTextNode(profile.step),
-      document.createElement("br")
-    );
-    const detail = document.createElement("small");
-    detail.textContent = profile.detail;
-    profileList.querySelector("p").append(detail);
+    if (profileGuidance) {
+      const arrow = profileGuidance.querySelector("span");
+      profileGuidance.textContent = profile.guidance;
+      if (arrow) profileGuidance.append(arrow);
+    }
+    profileList.replaceChildren(...profile.pointers.map(([title, detail], index) => {
+      const pointer = document.createElement("div");
+      pointer.className = "profile-pointer";
+      const number = document.createElement("span");
+      number.textContent = String(index + 1).padStart(2, "0");
+      const copy = document.createElement("p");
+      const heading = document.createElement("strong");
+      heading.textContent = title;
+      const description = document.createElement("small");
+      description.textContent = detail;
+      copy.append(heading, description);
+      pointer.append(number, copy);
+      return pointer;
+    }));
   });
 });
 

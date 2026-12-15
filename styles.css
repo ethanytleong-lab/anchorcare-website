@@ -78,4 +78,16 @@
 @media(max-width:520px){.communication-jump button{min-width:0;flex:1;padding:11px 22px}.communication-panel{padding:18px}.meeting-screens{grid-template-columns:1fr}}
 .reveal{opacity:1;transform:none;transition:none}
 .contact-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 30px;margin-top:12px}
+.profile-content{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);align-items:center;gap:42px;margin-top:65px}
+.profile-headline-wrap{min-width:0}
+.profile-content h3{font-size:clamp(40px,5vw,64px);overflow-wrap:anywhere}
+.output-list{display:grid;min-width:0;gap:0}
+.profile-pointer{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:15px 0;border-top:1px solid #17171424}
+.profile-pointer>span{font:11px var(--mono);color:var(--muted);padding-top:2px}
+.profile-pointer p{display:grid;gap:4px;margin:0;font-size:14px;line-height:1.4}
+.profile-pointer strong{font-weight:600}
+.profile-pointer small{font-size:12px;color:var(--muted)}
+.profile-foot{margin-top:38px}
+.meeting-screens .communication-screenshot img{height:640px;max-height:none;object-fit:contain;background:#f2f0f6}
+@media(max-width:800px){.profile-content{grid-template-columns:1fr;gap:28px;margin-top:48px}.profile-content h3{font-size:clamp(40px,9vw,60px)}.output-list{margin-top:0}.profile-foot{margin-top:30px}.meeting-screens .communication-screenshot img{height:560px}}
 
