@@ -1,6 +1,7 @@
 const profiles = {
   ADHD: {
     theme: "adhd",
+    icon: "⚡",
     label: "ADHD / Step-by-step guidance",
     headline: "One clear next step",
     step: "Break tasks into small actions",
@@ -8,6 +9,7 @@ const profiles = {
   },
   Autism: {
     theme: "autism",
+    icon: "☷",
     label: "Autism / Structured information",
     headline: "Clear, predictable context",
     step: "See what is happening and why",
@@ -15,6 +17,7 @@ const profiles = {
   },
   Dyslexia: {
     theme: "dyslexia",
+    icon: "Aa",
     label: "Dyslexia / Easier reading",
     headline: "Simple words. More space.",
     step: "Read short, clear lines",
@@ -22,6 +25,7 @@ const profiles = {
   },
   Dementia: {
     theme: "dementia",
+    icon: "♥",
     label: "Dementia / Familiar reassurance",
     headline: "Familiar places and calm cues",
     step: "Recognise where you are",
@@ -48,7 +52,7 @@ profileTabs.forEach((tab) => {
     tab.classList.add("active");
     tab.setAttribute("aria-selected", "true");
     profileOutput.dataset.theme = profile.theme;
-    if (profileIcon) profileIcon.textContent = "";
+    if (profileIcon) profileIcon.textContent = profile.icon;
     profileLabel.textContent = profile.label;
     profileHeadline.textContent = profile.headline;
     profileList.querySelector("span").textContent = "01";
