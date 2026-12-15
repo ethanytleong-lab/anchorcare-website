@@ -90,4 +90,5 @@
 .profile-foot{margin-top:38px}
 .meeting-screens .communication-screenshot img{height:640px;max-height:none;object-fit:contain;background:#f2f0f6}
 @media(max-width:800px){.profile-content{grid-template-columns:1fr;gap:28px;margin-top:48px}.profile-content h3{font-size:clamp(40px,9vw,60px)}.output-list{margin-top:0}.profile-foot{margin-top:30px}.meeting-screens .communication-screenshot img{height:560px}}
+.marquee-group{width:100vw;justify-content:space-around;gap:0;padding:0 34px}
 
