@@ -45,8 +45,11 @@
       </div>
     </section>
 
-    <section class="marquee" aria-label="Project themes">
-      <div class="marquee-track"><span>ORIENT</span><b>*</b><span>SIMPLIFY</span><b>*</b><span>REASSURE</span><b>*</b><span>ORIENT</span><b>*</b><span>SIMPLIFY</span><b>*</b><span>REASSURE</span></div>
+    <section class="marquee" aria-label="Orient, simplify, reassure">
+      <div class="marquee-track">
+        <div class="marquee-group"><span>ORIENT</span><b>*</b><span>SIMPLIFY</span><b>*</b><span>REASSURE</span><b>*</b></div>
+        <div class="marquee-group" aria-hidden="true"><span>ORIENT</span><b>*</b><span>SIMPLIFY</span><b>*</b><span>REASSURE</span><b>*</b></div>
+      </div>
     </section>
 
     <section class="section wrap story" id="story">
@@ -84,7 +87,7 @@
 
     <section class="section wrap demo-section" id="demo">
       <div class="section-intro split reveal"><div><p class="eyebrow">In motion</p><h2>See the idea<br />become a flow.</h2></div><p class="intro-aside">The interaction is intentionally low drama: choose the kind of support you need, then move through a clear next step.</p></div>
-      <div class="demo-frame reveal delay-1"><img src="assets/IMG_1209.jpg" alt="AnchorCare Daily Brief interface" loading="lazy" /><div class="demo-caption"><span>AnchorCare product preview</span><span>Daily brief -> orientation -> care</span></div></div>
+      <div class="demo-frame reveal delay-1"><video controls playsinline preload="metadata" poster="assets/IMG_1205.jpg" aria-label="AnchorCare app walkthrough"><source src="assets/anchorcare-demo.mp4" type="video/mp4" />Your browser cannot play this video. <a href="assets/anchorcare-demo.mp4">Open or download the walkthrough.</a></video><div class="demo-caption"><span>AnchorCare app walkthrough</span><a href="assets/anchorcare-demo.mp4" download>Download video</a></div></div>
     </section>
 
     <section class="section wrap build-section" id="ai-platform">
@@ -98,13 +101,12 @@
 
     <section class="section pricing-section" id="pricing">
       <div class="wrap">
-        <div class="section-intro split reveal"><div><p class="eyebrow">Proposed pilot pricing</p><h2>Simple for individuals.<br />Flexible for organisations.</h2></div><p class="intro-aside">Indicative prices in Singapore dollars per person, per month. Social enterprises can ask about volume pricing and pilot support.</p></div>
+        <div class="section-intro split reveal"><div><p class="eyebrow">Pilot pricing</p><h2>Two clear options.</h2></div><p class="intro-aside">Indicative Singapore-dollar prices per person, per month.</p></div>
         <div class="pricing-grid">
           <article class="pricing-card reveal"><p class="pricing-label">Starter</p><p class="price">S$10 <small>/ person / month</small></p><p class="pricing-summary">A clear starting set for one accessibility profile.</p><ul><li>Simplify Email</li><li>Meeting Assistant</li><li>One profile</li></ul></article>
-          <article class="pricing-card pricing-card-featured reveal delay-1"><p class="pricing-label">Complete</p><p class="price">S$25 <small>/ person / month</small></p><p class="pricing-summary">One predictable price for the full supported feature set.</p><ul><li>Everything in Starter</li><li>Daily Brief</li><li>Orientation Companion and caregiver setup</li><li>Additional accessibility profiles</li></ul><span class="pricing-note">Proposed bundle price to validate in pilots</span></article>
-          <article class="pricing-card reveal delay-2"><p class="pricing-label">Social enterprises</p><p class="price">Let's plan together</p><p class="pricing-summary">Volume pricing for multi-user rollouts.</p><ul><li>Per-person organisation pricing</li><li>Discuss a pilot cohort</li><li>Qwen model setup and support by quote</li></ul></article>
+          <article class="pricing-card pricing-card-featured reveal delay-1"><p class="pricing-label">Complete</p><p class="price">S$25 <small>/ person / month</small></p><p class="pricing-summary">All supported features in one bundle.</p><ul><li>Everything in Starter</li><li>Daily Brief</li><li>Orientation and caregiver tools</li><li>All accessibility profiles</li></ul></article>
         </div>
-        <p class="pricing-footnote">Qwen 3 0.6B currently needs an Ollama host; it is not an on-device download in this prototype. Ask about business setup and support options.</p>
+        <p class="pricing-footnote">Social enterprise? Ask about group pricing and pilots. Qwen 3 0.6B requires an Ollama host in the current prototype.</p>
       </div>
     </section>
 
