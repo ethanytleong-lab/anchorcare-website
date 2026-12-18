@@ -49,6 +49,7 @@
 .care-tool-detail-copy>p:not(.eyebrow):not(.feature-note){font-size:17px;line-height:1.7;color:var(--muted);margin:0 0 26px;max-width:470px}
 .care-tool-detail-reverse{background:var(--warm);padding-left:calc((100vw - 1152px)/2 + 34px);padding-right:calc((100vw - 1152px)/2 + 34px)}
 .care-tool-detail-inner{width:100%;max-width:1220px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:80px;align-items:center}
+.care-tool-detail-reverse .care-tool-detail-inner{grid-column:1 / -1}
 .care-tool-screenshot{max-width:590px;justify-self:center}
 .care-tool-screenshot img{max-height:820px;width:100%;object-fit:contain;object-position:top}
 @media(max-width:800px){.care-tools-preview-heading{display:block}.care-tools-preview-heading .text-link{display:inline-flex;margin-top:20px}.care-tools-preview-grid{grid-template-columns:1fr}.care-tool-detail,.care-tool-detail-inner{grid-template-columns:1fr;gap:38px;padding-top:75px;padding-bottom:85px}.care-tool-detail-reverse{padding-left:20px;padding-right:20px}.care-tool-detail-inner{padding-left:0;padding-right:0}.care-tool-detail-copy{order:1}.care-tool-detail .feature-media,.care-tool-detail-inner .feature-media{order:2}.care-tools-hero{padding-bottom:40px}}
